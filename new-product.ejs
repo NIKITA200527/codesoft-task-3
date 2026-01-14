@@ -1,0 +1,43 @@
+
+<!-- from   for new product....        -->
+            <h3 class="card-title mb-4 text-center">New Product</h3>
+
+            <%if(errorMessage){ %>
+              <div class="alert alert-danger" role="alert">
+                <%= errorMessage %>
+              </div>
+            <%}%>
+
+            
+            <!-- Form: change action to your route (e.g., /products/new or /new) -->
+            <form action="/add-products" method="POST" enctype="multipart/form-data">
+              <div class="mb-3">
+                <label for="name" class="form-label">Product Name</label>
+                <input type="text" class="form-control" id="name" name="name" placeholder="Enter product name" required>
+                <div class="invalid-feedback">Please enter a product name.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="desc" class="form-label">Description</label>
+                <textarea class="form-control" id="desc" name="desc" rows="3" placeholder="Short description" required></textarea>
+                <div class="invalid-feedback">Please enter a description.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="price" class="form-label">Price (₹)</label>
+                <input type="number" step="0.01" min="0" class="form-control" id="price" name="price" placeholder="0.00" required>
+                <div class="invalid-feedback">Please enter a valid price.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="imgurl" class="form-label">Image URL</label>
+              <!--  <input type="url" class="form-control" id="imgurl" name="imgurl" placeholder="https://example.com/image.jpg">
+              -->  
+              <input type="file" id="imgurl" name="imgurl" accept="images/*" />
+              <div class="form-text">Optional — provide a public image URL.</div>
+              </div>
+
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">Submit</button>
+              </div>
+            </form>

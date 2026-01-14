@@ -1,0 +1,64 @@
+<!--      registion for adding new user deatils at modle --> 
+
+
+       <!-- Center form slightly above middle -->
+    <div class="d-flex justify-content-center align-items-center vh-80" style="min-height: 80vh;">
+      <div class="card shadow-lg p-4" style="width: 400px; border-radius: 20px;">
+        <h3 class="text-center mb-4 fw-bold">Registration Form</h3>
+
+        <%if(errorMessage){ %>
+              <div class="alert alert-danger" role="alert">
+                <%= errorMessage %>
+              </div>
+            <%}%>
+ 
+        <form action="/register" method="POST">
+
+          <!-- Name -->
+          <div class="mb-3">
+ 
+            <label for="name" class="form-label fw-bold">Full Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="name"
+              name="name"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="email" class="form-label fw-bold">Email address</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              name="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="password" class="form-label fw-bold">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              name="password"
+              placeholder="Enter a strong password"
+              required
+            />
+          </div>
+
+          <!-- Submit -->
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg">Register</button>
+          </div>
+
+        </form>
+      </div>
+    </div>

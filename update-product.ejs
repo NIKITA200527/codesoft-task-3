@@ -1,0 +1,41 @@
+ <!-- from   for update product....        -->
+            <h3 class="card-title mb-4 text-center">New Product</h3>
+
+            <%if(errorMessage){ %>
+              <div class="alert alert-danger" role="alert">
+                <%= errorMessage %>
+              </div>
+            <%}%>
+ 
+ 
+    <form action="/update-product" method="POST" enctype="multipart/form-data">
+  <input type="hidden" name="id" value="<%= product.id %>">
+  <input type="hidden" name="oldImage" value="<%= product.imgurl %>">
+
+  <div class="mb-3">
+    <label for="name" class="form-label">Product Name</label>
+    <input type="text" class="form-control" id="name" name="name" value="<%= product.name %>" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="desc" class="form-label">Description</label>
+    <textarea class="form-control" id="desc" name="desc" rows="3" required><%= product.desc %></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label for="price" class="form-label">Price (₹)</label>
+    <input type="number" step="0.01" min="0" class="form-control" id="price" name="price" value="<%= product.price %>" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="imgurl" class="form-label">Product Image</label>
+    <input type="file" id="imgurl" name="imgurl" accept="image/*" />
+    <div class="form-text">Leave empty to keep current image.</div>
+    <p>Current image:</p>
+    <img src="/<%= product.imgurl %>" alt="Product Image" width="100">
+  </div>
+
+  <div class="d-grid">
+    <button type="submit" class="btn btn-primary btn-lg">Submit</button>
+  </div>
+</form>

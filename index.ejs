@@ -1,0 +1,50 @@
+<!--   its a layout off table where all outside data come -->
+
+<!-- its a cookie and its show when we are vist last time at website.. -->
+ <% if (lastVisit) { %>
+  <div class="alert alert-primary" role="alert">
+    Your last visit was on: <%= lastVisit %>
+  </div>
+<% } %>
+
+
+<div class="container">
+        <table class="table table-dark">
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Image</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+               <% products.forEach(product=>{ %>
+                   <tr>
+                    <th scope="row"><%= product.id %></th>
+                    <td><%= product.name %></td>
+                    <td><%= product.desc %></td>
+                    <td scope="col"><%= product.price %></td>
+                    <td>
+                        <img src="<%= product.imgurl %>" alt="<%= product.name %>" style="max-width: 100px;"/>
+                    </td>
+                    <td>
+                    <a href="/update-product/<%= product.id %>" class="btn btn-warning">Update</a>
+                    <button class="btn btn-danger" onclick="deletepro('<%= product.id %>')">Delete</button>
+                </td>
+                </tr>     
+                 <%   })  %>
+            </tbody>
+        </table>
+    </div>
+
+
+    <script>
+  function deletepro(id) {
+    if (confirm("Are you sure you want to delete this product?")) {
+      window.location.href = `/delete-product/${id}`;
+    }
+  }
+</script>
